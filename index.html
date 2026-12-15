@@ -90,7 +90,7 @@ h2.sub a{font:500 .9rem 'IBM Plex Sans';color:var(--acc2)}
 .gi img{width:100%;display:block;transition:.4s}.gi:hover img{transform:scale(1.05)}
 .gi span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:.85rem}
 .ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:46px}
-.ach .card{padding:0;overflow:hidden;cursor:default}.ach img{width:100%;height:210px;object-fit:cover}.ach .in{padding:18px 22px}
+.ach .card{padding:0;overflow:hidden;cursor:default}.ach img{width:100%;height:210px;object-fit:cover}.ach .in{padding:18px 22px}.ach-icon{height:210px;display:grid;place-items:center;background:linear-gradient(135deg,var(--bg2),var(--card));color:var(--acc);font-size:4rem}
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
 .modal.on{display:flex;animation:in .2s}
@@ -128,9 +128,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:v
   <div class="hero">
     <div>
       <img class="photo" src="https://uploads.onecompiler.io/452pzzdff/1790024661433/WhatsApp%20Image%202026-09-22%20at%2003.03.14.jpeg" alt="Md. Asadus Zaman Emon">
-      <h1>Asadus Jaman Emon</h1>
+      <h1>Md. Asadus Zaman Emon</h1>
       <div class="role"><span id="typed"></span><i></i></div>
-      <p class="lead">EEE undergraduate at UAP who builds robots, IoT devices and web tools, then teaches students how to build them too.</p>
+      <p class="lead">EEE undergraduate at UAP with hands-on experience in robotics, embedded systems, IoT and full-stack web development. I also turn complex technical concepts into practical, beginner-friendly lessons.</p>
       <div class="btns"><a class="btn" href="#/projects">See my projects</a><a class="btn o" href="#/contact">Get in touch</a></div>
     </div>
     <div class="term"><div class="tb"><s></s><s></s><s></s>&nbsp;serial monitor · 115200 baud</div><pre id="term"></pre></div>
@@ -145,7 +145,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:v
   <div class="ph"><h1>About me</h1><p>Curious about robotics, embedded systems and IoT. I like turning complex tech into simple, hands-on lessons.</p></div>
   <div class="two">
     <div>
-      <div class="box" style="margin-bottom:18px"><h3>Education</h3><p><b style="color:var(--tx)">B.Sc. in EEE</b>, University of Asia Pacific<br>3rd year, last semester · CGPA 3.46</p></div>
+      <div class="box" style="margin-bottom:18px"><h3>Education</h3><p><b style="color:var(--tx)">Bachelor of Electrical and Electronic Engineering (EEE)</b><br>University of Asia Pacific · Jan 2024 – Present<br>3rd year · Focus: Embedded Systems, VLSI Design and Circuit Analysis</p><p style="margin-top:10px"><b style="color:var(--tx)">BSc in Civil Engineering (Attended)</b><br>Borisal Engineering College · Jun 2023 – Nov 2023<br>Completed 1st semester coursework</p></div>
       <div class="box"><h3>Currently</h3><p>General Secretary of the Programming & AI Club, and looking for an instructor role where I can help students build real engineering projects.</p></div>
     </div>
     <div class="box"><h3>Skills</h3><div id="bars"></div></div>
@@ -220,7 +220,7 @@ const projects=[
  {t:'Programming & AI Club Website',c:'Web',i:'fa-globe',d:'Official club website with Web3 features. I maintain it and train members to contribute.',k:['React.js','Web3']}
 ];
 const skills=[['Embedded C / C',90],['Embedded Systems (GPIO, PWM, UART, SPI, I2C)',88],['Arduino, ESP-32, Raspberry Pi',90],['Python / MATLAB',75],['Web (HTML, CSS, JS, React)',78],['Teaching & mentoring',92]];
-const tools=[['fa-code','Programming','Embedded C, C, Python, MATLAB'],['fa-microchip','Embedded','GPIO, Timers, Interrupts, PWM, UART, SPI, I2C'],['fa-tools','Hardware','Arduino, Raspberry Pi, Sensor Interfacing, ESP-32'],['fa-laptop-code','Web & Cloud','HTML, CSS, JavaScript, React.js, Google Apps Script, Web3'],['fa-palette','Design','Canva: poster, banner, logo, PPT'],['fa-drafting-compass','Tools','Git, GitHub, VS Code, Arduino IDE, Simulink, EasyEDA, AutoCAD Electrical']];
+const tools=[['fa-code','Programming','Embedded C, C, Python, MATLAB'],['fa-microchip','Embedded','GPIO, Timers, Interrupts, PWM, UART, SPI, I2C'],['fa-tools','Hardware','Arduino, ESP-32, Raspberry Pi, Sensor & Fingerprint Interfacing'],['fa-laptop-code','Web & Cloud','HTML, CSS, JavaScript, React.js, Google Apps Script, Web3'],['fa-palette','Design','Canva: poster, banner, logo, PPT'],['fa-drafting-compass','Tools','Git, GitHub, VS Code, Arduino IDE, MATLAB, Simulink, EasyEDA, AutoCAD Electrical']];
 const exp=[
  {r:'General Secretary',o:'Programming & AI Club of EEE, UAP',w:'Jan 2026 – Present',t:'Lead',d:'Led club operations, planned technical and collaborative events, and mentored junior members.'},
  {r:'Instructor: Code to Cloud Workshop',o:'University of Asia Pacific',w:'2026',t:'Teaching',d:'Hands-on workshop on full-stack web development, IoT integration and cloud deployment.'},
@@ -231,8 +231,9 @@ const exp=[
  {r:'Technical Member',o:'UAP EEE Project Club',w:'Jan 2025 – Sept 2025',t:'Mentoring',d:'Guided teams in building and testing working line following robots.'}
 ];
 const ach=[
- {img:'1790026269979/WhatsApp%20Image%202026-08-13%20at%2014.28.26.jpeg',t:'ISIF 2025, Bali, Indonesia',d:'Represented Bangladesh at the International Science and Invention Fair. Runners Up (4th in Bangladesh Region).'},
- {img:'1790026301723/WhatsApp%20Image%202026-08-13%20at%2014.28.27.jpeg',t:'Embedded Programming Workshop 1.0',d:'Certificate of Appreciation for conducting the workshop at University of Asia Pacific.'}
+ {img:'1790026269979/WhatsApp%20Image%202026-08-13%20at%2014.28.26.jpeg',t:'ISIF 2025, Bali, Indonesia',d:'Represented Bangladesh at the International Science and Invention Fair and secured 4th position in the Bangladesh region.'},
+ {img:'1790026301723/WhatsApp%20Image%202026-08-13%20at%2014.28.27.jpeg',t:'Certificate of Appreciation',d:'Recognized by University of Asia Pacific for designing and developing the official website of the Programming & AI Club.'},
+ {icon:'fa-award',t:'ICEDU 2027, Bangkok',d:'Abstract accepted for oral presentation: "Enhancing Student Punctuality and Classroom Engagement Through a Low-Cost, Privacy-First Attendance Framework."'}
 ];
 const gal=[['1790025053354/Image%2026.jpeg','Embedded Programming Workshop 1.0'],['1790025317856/Image%2028.jpeg','ESP32 to cloud server integration'],['1790025460364/Image%2029.jpeg','ESP32 & OLED simulation (Wokwi)'],['1790025715457/Image%2033.jpeg','LFR workshop'],['1790025624567/Image%2031.jpeg','Line follower robot workshop'],['1790025758826/Image%2034.jpeg','LFR workshop']];
 
@@ -248,7 +249,7 @@ $('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='light
 $('#menu').onclick=()=>$('#nav').classList.toggle('open');
 
 /* ===== HOME ===== */
-const roles=['Embedded Systems','VLSI & Electronics','Robotics & IoT','Workshop Instructor'];
+const roles=['Full-Stack Web Developer','Embedded Systems & VLSI','Robotics & IoT','Embedded Systems Instructor','Canva Designer'];
 let ri=0,ci=0,del=false;
 (function type(){const w=roles[ri];$('#typed').textContent=w.slice(0,ci);
  if(!del&&ci===w.length){del=true;return setTimeout(type,1400)}
@@ -257,7 +258,7 @@ let ri=0,ci=0,del=false;
 const lines=['> boot: emon_portfolio v1.0','> init GPIO ......... ok','> init I2C / SPI ..... ok','> wifi connect ....... ok','> load projects: '+projects.length,'> workshops taught: 4','> status: open to instructor roles','> _'];
 let li=0;(function ser(){if(li<lines.length){$('#term').innerHTML+=lines[li].replace('>','<span class="p">&gt;</span>')+'\n';li++;setTimeout(ser,520)}})();
 function count(el,n){let c=0;const s=Math.max(1,Math.ceil(n/30));const id=setInterval(()=>{c=Math.min(n,c+s);el.textContent=c+(el.dataset.p||'');if(c>=n)clearInterval(id)},35)}
-function homeStats(){const d=[['6','Projects built',''],['4','Workshops taught',''],['50','Students in C Bootcamp','+'],['3.46','Current CGPA','']];
+function homeStats(){const d=[['6','Projects built',''],['4','Workshops taught',''],['50','Students in C Bootcamp','+'],['4','ISIF Bangladesh Region','th']];
  $('#stats').innerHTML=d.map(x=>`<div class="stat"><b data-n="${x[0]}" data-p="${x[2]}">0</b><span>${x[1]}</span></div>`).join('');
  $$('#stats b').forEach(b=>{const n=parseFloat(b.dataset.n);if(n%1){b.textContent=b.dataset.n}else count(b,n)})}
 const card=(p,i)=>`<button class="card" data-i="${i}"><div class="ic"><i class="fas ${p.i}"></i></div><h3>${p.t}</h3><p>${p.d.split('.')[0]}.</p><div class="tags">${tag(p.k)}</div></button>`;
@@ -287,13 +288,13 @@ document.addEventListener('click',e=>{const c=e.target.closest('.card[data-i]');
  $('#pt').textContent=p.t;$('#pd').textContent=p.d;$('#ptg').innerHTML=tag([p.c,...p.k]);$('#pm').classList.add('on')});
 
 /* ===== GALLERY ===== */
-$('#ach').innerHTML=ach.map(a=>`<div class="card"><img src="${U+a.img}" alt="${a.t}" loading="lazy"><div class="in"><h3>${a.t}</h3><p>${a.d}</p></div></div>`).join('');
-const imgs=[...ach.map(a=>[a.img,a.t]),...gal];
-$('#gal').innerHTML=gal.map((g,i)=>`<div class="gi" data-l="${i+ach.length}" tabindex="0"><img src="${U+g[0]}" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></div>`).join('');
+$('#ach').innerHTML=ach.map(a=>`<div class="card">${a.img?`<img src="${U+a.img}" alt="${a.t}" loading="lazy">`:`<div class="ach-icon"><i class="fas ${a.icon}"></i></div>`}<div class="in"><h3>${a.t}</h3><p>${a.d}</p></div></div>`).join('');
+const imgs=[...ach.filter(a=>a.img).map(a=>[a.img,a.t]),...gal];
+$('#gal').innerHTML=gal.map((g,i)=>`<div class="gi" data-l="${i+ach.filter(a=>a.img).length}" tabindex="0"><img src="${U+g[0]}" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></div>`).join('');
 let cur=0;
 function show(i){cur=(i+imgs.length)%imgs.length;$('#li').src=U+imgs[cur][0];$('#li').alt=imgs[cur][1];$('#lc').textContent=imgs[cur][1]+'  ('+(cur+1)+'/'+imgs.length+')'}
 $('#gal').onclick=e=>{const g=e.target.closest('.gi');if(g){show(+g.dataset.l);$('#lb').classList.add('on')}};
-$('#ach').onclick=e=>{const c=e.target.closest('.card');if(c){show([...$('#ach').children].indexOf(c));$('#lb').classList.add('on')}};
+$('#ach').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const i=[...$('#ach').children].indexOf(c);if(ach[i].img){show(i);$('#lb').classList.add('on')}};
 $('#pv').onclick=()=>show(cur-1);$('#nx').onclick=()=>show(cur+1);
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.x'))m.classList.remove('on')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal').forEach(m=>m.classList.remove('on'));
