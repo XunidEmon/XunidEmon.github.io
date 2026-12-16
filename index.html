@@ -1002,13 +1002,16 @@
       <div class="wrap">
         <div class="ph">
           <h1>Gallery</h1>
-          <p>Achievements and workshops. Click any photo to enlarge.</p>
+          <p>Achievements, workshops I taught and photos. Click any photo to enlarge.</p>
         </div>
 
         <h2 class="sub">Achievements</h2>
         <div class="ach" id="ach"></div>
 
-        <h2 class="sub">Workshops</h2>
+        <h2 class="sub">Workshops Taught</h2>
+        <div class="ach" id="ws"></div>
+
+        <h2 class="sub">Workshop Photos</h2>
         <div class="gal" id="gal"></div>
       </div>
     </section>
@@ -1103,7 +1106,7 @@
     const U = 'https://uploads.onecompiler.io/452pzzdff/';
 
     // Photo path helper:
-    //   'images/isif.jpeg'  -> loads from the GitHub "images" folder
+    //   'images/isif.jpeg'   -> loads from the GitHub "images" folder
     //   '1790.../photo.jpeg' -> loads from onecompiler (old host)
     const imgSrc = f => f.startsWith('images/') ? f : U + f;
 
@@ -1236,6 +1239,40 @@
       }
     ];
 
+    // Workshops I taught (shown on Gallery page)
+    // img = cover photo (optional) | icon = Font Awesome icon (used when there is no photo)
+    // role = Instructor / Co-Instructor | y = year | d = description
+    const workshops = [
+      {
+        img: '1790025317856/Image%2028.jpeg',
+        t: 'Code to Cloud',
+        role: 'Instructor',
+        y: '2026',
+        d: 'Full-stack web development and IoT integration workshop, from building web apps to cloud deployment.'
+      },
+      {
+        img: '1790025053354/Image%2026.jpeg',
+        t: 'Embedded Programming 1.0',
+        role: 'Instructor',
+        y: '2026',
+        d: 'Hands-on workshop on embedded programming and hardware interfacing.'
+      },
+      {
+        img: '1790025715457/Image%2033.jpeg',
+        t: 'Line Following Robot (LFR) Workshop',
+        role: 'Instructor',
+        y: '2026',
+        d: 'Hands-on workshop on building and programming line following robots.'
+      },
+      {
+        icon: 'fa-code',
+        t: 'C Programming Bootcamp',
+        role: 'Co-Instructor',
+        y: '2025',
+        d: 'Six-session bootcamp for 50+ beginner students, teaching C programming step by step.'
+      }
+    ];
+
     // Achievements: "img" (photo) or "icon" (Font Awesome icon, if no photo)
     // img starting with 'images/' = GitHub folder, otherwise = old onecompiler host
     const ach = [
@@ -1276,7 +1313,7 @@
     // Use 'images/file.jpeg' for photos uploaded to GitHub
     const gal = [
       ['1790025053354/Image%2026.jpeg', 'Embedded Programming Workshop 1.0'],
-      ['1790025317856/Image%2028.jpeg', 'ESP32 to cloud server integration'],
+      ['1790025317856/Image%2028.jpeg', 'Code to Cloud: ESP32 to cloud server integration'],
       ['1790025460364/Image%2029.jpeg', 'ESP32 & OLED simulation (Wokwi)'],
       ['1790025715457/Image%2033.jpeg', 'LFR workshop'],
       ['1790025624567/Image%2031.jpeg', 'Line follower robot workshop'],
@@ -1374,7 +1411,7 @@
       '> init I2C / SPI ..... ok',
       '> wifi connect ....... ok',
       '> load projects: ' + projects.length,
-      '> workshops taught: 4',
+      '> workshops taught: ' + workshops.length,
       '> status: open to instructor roles',
       '> _'
     ];
@@ -1407,8 +1444,8 @@
     function homeStats() {
       // [number, label, suffix]
       const d = [
-        ['6', 'Projects built', ''],
-        ['4', 'Workshops taught', ''],
+        [String(projects.length), 'Projects built', ''],
+        [String(workshops.length), 'Workshops taught', ''],
         ['50', 'Students in C Bootcamp', '+'],
         ['4', 'ISIF Bangladesh Region', 'th']
       ];
@@ -1587,6 +1624,20 @@
         <div class="in">
           <h3>${a.t}</h3>
           <p>${a.d}</p>
+        </div>
+      </div>
+    `).join('');
+
+    // Workshops taught (photo or icon, plus role / year tags)
+    $('#ws').innerHTML = workshops.map(w => `
+      <div class="card">
+        ${w.img
+          ? `<img src="${imgSrc(w.img)}" alt="${w.t}" loading="lazy">`
+          : `<div class="ach-icon"><i class="fas ${w.icon}"></i></div>`}
+        <div class="in">
+          <h3>${w.t}</h3>
+          <p>${w.d}</p>
+          <div class="tags">${tag([w.role, w.y, 'UAP'])}</div>
         </div>
       </div>
     `).join('');
