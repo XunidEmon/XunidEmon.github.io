@@ -1,319 +1,1716 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Asadus Zaman Emon | Embedded Systems & VLSI</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-:root{--bg:#0c1a17;--bg2:#12251f;--card:#163027;--line:#27483c;--tx:#e9efe8;--mut:#9bb0a5;--acc:#e8a33d;--acc2:#7fd8a6;--r:14px}
-[data-theme=light]{--bg:#f4f6f1;--bg2:#e9eee6;--card:#fff;--line:#cdd8cc;--tx:#14231d;--mut:#55685e;--acc:#b9680a;--acc2:#1f7a52}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--tx);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
-h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-/* header */
-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.3rem}.logo b{color:var(--acc)}
-nav{display:flex;gap:4px;align-items:center}
-nav a{padding:8px 13px;border-radius:8px;font-size:.92rem;color:var(--mut);transition:.2s}
-nav a:hover{color:var(--tx);background:var(--bg2)}
-nav a.on{color:var(--tx);background:var(--bg2);box-shadow:inset 0 -2px var(--acc)}
-.ib{background:none;border:1px solid var(--line);color:var(--tx);width:38px;height:38px;border-radius:10px;cursor:pointer;margin-left:8px}
-.ib:hover{border-color:var(--acc)}
-#menu{display:none}
-@media(max-width:820px){#menu{display:block}
-nav{position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;padding:10px 22px 18px;border-bottom:1px solid var(--line);display:none}
-nav.open{display:flex}}
-/* pages */
-main{flex:1}
-.page{display:none;padding:56px 0 80px}
-.page.on{display:block;animation:in .35s ease}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.ph{margin-bottom:34px}.ph h1{font-size:clamp(2rem,5vw,3rem)}.ph p{color:var(--mut);max-width:56ch;margin-top:8px}
-/* hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;min-height:62vh}
-.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800}
-.role{font-family:'IBM Plex Mono';color:var(--acc2);margin:14px 0;font-size:1rem;min-height:1.6em}
-.role i{display:inline-block;width:8px;height:1.1em;background:var(--acc);vertical-align:-3px;animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-.hero p.lead{color:var(--mut);max-width:48ch;margin-bottom:26px}
-.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 22px;border-radius:10px;font-weight:600;border:1px solid var(--acc);background:var(--acc);color:#1a1205;cursor:pointer;font:inherit;font-weight:600;transition:.2s}
-.btn:hover{transform:translateY(-2px)}.btn.o{background:transparent;color:var(--tx);border-color:var(--line)}.btn.o:hover{border-color:var(--acc)}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.term{background:#07110e;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-family:'IBM Plex Mono',monospace;font-size:.82rem;color:#bfe9d2}
-.term .tb{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid #1d352c;align-items:center;color:#6f8c7e;font-size:.75rem}
-.term .tb s{width:10px;height:10px;border-radius:50%;background:#3a5448;display:inline-block}
-.term pre{padding:16px;min-height:230px;white-space:pre-wrap}
-.term .p{color:var(--acc)}
-.photo{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--acc);margin-bottom:18px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:50px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.stat b{font-family:'Bricolage Grotesque';font-size:2rem;display:block;color:var(--acc)}.stat span{color:var(--mut);font-size:.88rem}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-h2.sub{font-size:1.5rem;margin:0 0 18px;display:flex;justify-content:space-between;align-items:baseline}
-h2.sub a{font:500 .9rem 'IBM Plex Sans';color:var(--acc2)}
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:.25s;text-align:left;color:inherit;font:inherit;cursor:pointer;width:100%}
-.card:hover{border-color:var(--acc);transform:translateY(-3px)}
-.card .ic{color:var(--acc);font-size:1.3rem;margin-bottom:12px}
-.card h3{font-size:1.08rem;margin-bottom:8px}.card p{color:var(--mut);font-size:.9rem}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
-.tag{font:.72rem 'IBM Plex Mono';padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--acc2)}
-/* filters */
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
-.chip{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mut);cursor:pointer;font:inherit;font-size:.88rem}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#1a1205;font-weight:600}
-.search{flex:1;min-width:180px;max-width:280px;margin-left:auto;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit}
-.empty{color:var(--mut);padding:30px 0}
-/* about */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}@media(max-width:760px){.two{grid-template-columns:1fr}}
-.bar{margin-bottom:16px}.bar div:first-child{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
-.bar .t{height:6px;background:var(--bg2);border-radius:9px;overflow:hidden}.bar .f{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:9px;transition:width 1.1s ease}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.box h3{margin-bottom:12px}.box p{color:var(--mut)}
-/* timeline */
-.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:26px}
-.ti{position:relative;margin-bottom:22px}
-.ti::before{content:'';position:absolute;left:-34px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
-.ti time{font:.78rem 'IBM Plex Mono';color:var(--acc2)}.ti h3{font-size:1.05rem;margin:2px 0}.ti p{color:var(--mut);font-size:.92rem}
-.ti.hide{display:none}
-/* gallery */
-.gal{columns:3 260px;column-gap:16px}
-.gi{break-inside:avoid;margin-bottom:16px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);position:relative;cursor:zoom-in;background:var(--card)}
-.gi img{width:100%;display:block;transition:.4s}.gi:hover img{transform:scale(1.05)}
-.gi span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:.85rem}
-.ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:46px}
-.ach .card{padding:0;overflow:hidden;cursor:default}.ach img{width:100%;height:210px;object-fit:cover}.ach .in{padding:18px 22px}.ach-icon{height:210px;display:grid;place-items:center;background:linear-gradient(135deg,var(--bg2),var(--card));color:var(--acc);font-size:4rem}
-/* modal */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-.modal.on{display:flex;animation:in .2s}
-.mb{background:var(--card);border:1px solid var(--line);border-radius:var(--r);max-width:520px;width:100%;padding:28px;position:relative}
-.mb h3{font-size:1.4rem;margin-bottom:10px}.mb p{color:var(--mut);margin-bottom:10px}
-.x{position:absolute;top:12px;right:12px;background:none;border:0;color:var(--tx);font-size:1.4rem;cursor:pointer;width:36px;height:36px}
-.lb img{max-width:92vw;max-height:80vh;border-radius:10px}.lb{flex-direction:column;gap:12px;color:#fff}
-.lb .n{position:absolute;top:50%;background:rgba(0,0,0,.5);border:0;color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.1rem}
-/* contact */
-form{display:grid;gap:14px}
-label{font-size:.85rem;color:var(--mut);display:block;margin-bottom:5px}
-input,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit}
-input:focus,textarea:focus{border-color:var(--acc);outline:none}
-.ci{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}.ci i{color:var(--acc);width:20px;margin-top:5px}
-.soc{display:flex;gap:10px;margin-top:8px}.soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}.soc a:hover{background:var(--acc);color:#1a1205;border-color:var(--acc)}
-footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--mut);font-size:.85rem}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--acc2);color:#07110e;padding:12px 20px;border-radius:10px;font-weight:600;transition:.3s;z-index:200}
-.toast.on{transform:translateX(-50%)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asadus Zaman Emon | Embedded Systems & VLSI</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==================== VARIABLES / THEME ==================== */
+    :root {
+      --bg: #0c1a17;
+      --bg2: #12251f;
+      --card: #163027;
+      --line: #27483c;
+      --tx: #e9efe8;
+      --mut: #9bb0a5;
+      --acc: #e8a33d;
+      --acc2: #7fd8a6;
+      --r: 14px;
+    }
+
+    [data-theme=light] {
+      --bg: #f4f6f1;
+      --bg2: #e9eee6;
+      --card: #fff;
+      --line: #cdd8cc;
+      --tx: #14231d;
+      --mut: #55685e;
+      --acc: #b9680a;
+      --acc2: #1f7a52;
+    }
+
+    /* ==================== BASE ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: var(--bg);
+      color: var(--tx);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      line-height: 1.15;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* ==================== HEADER / NAV ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: 'Bricolage Grotesque';
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+
+    .logo b {
+      color: var(--acc);
+    }
+
+    nav {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    nav a {
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: .92rem;
+      color: var(--mut);
+      transition: .2s;
+    }
+
+    nav a:hover {
+      color: var(--tx);
+      background: var(--bg2);
+    }
+
+    nav a.on {
+      color: var(--tx);
+      background: var(--bg2);
+      box-shadow: inset 0 -2px var(--acc);
+    }
+
+    .ib {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--tx);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .ib:hover {
+      border-color: var(--acc);
+    }
+
+    #menu {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      #menu {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 22px 18px;
+        border-bottom: 1px solid var(--line);
+        display: none;
+      }
+
+      nav.open {
+        display: flex;
+      }
+    }
+
+    /* ==================== PAGES ==================== */
+    main {
+      flex: 1;
+    }
+
+    .page {
+      display: none;
+      padding: 56px 0 80px;
+    }
+
+    .page.on {
+      display: block;
+      animation: in .35s ease;
+    }
+
+    @keyframes in {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .ph {
+      margin-bottom: 34px;
+    }
+
+    .ph h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    .ph p {
+      color: var(--mut);
+      max-width: 56ch;
+      margin-top: 8px;
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 44px;
+      align-items: center;
+      min-height: 62vh;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800;
+    }
+
+    .role {
+      font-family: 'IBM Plex Mono';
+      color: var(--acc2);
+      margin: 14px 0;
+      font-size: 1rem;
+      min-height: 1.6em;
+    }
+
+    .role i {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      background: var(--acc);
+      vertical-align: -3px;
+      animation: bl 1s steps(1) infinite;
+    }
+
+    @keyframes bl {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .hero p.lead {
+      color: var(--mut);
+      max-width: 48ch;
+      margin-bottom: 26px;
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: 1px solid var(--acc);
+      background: var(--acc);
+      color: #1a1205;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn.o {
+      background: transparent;
+      color: var(--tx);
+      border-color: var(--line);
+    }
+
+    .btn.o:hover {
+      border-color: var(--acc);
+    }
+
+    .btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== TERMINAL ==================== */
+    .term {
+      background: #07110e;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .82rem;
+      color: #bfe9d2;
+    }
+
+    .term .tb {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #1d352c;
+      align-items: center;
+      color: #6f8c7e;
+      font-size: .75rem;
+    }
+
+    .term .tb s {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #3a5448;
+      display: inline-block;
+    }
+
+    .term pre {
+      padding: 16px;
+      min-height: 230px;
+      white-space: pre-wrap;
+    }
+
+    .term .p {
+      color: var(--acc);
+    }
+
+    .photo {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 2px solid var(--acc);
+      margin-bottom: 18px;
+    }
+
+    /* ==================== STATS ==================== */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 50px 0;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 20px;
+    }
+
+    .stat b {
+      font-family: 'Bricolage Grotesque';
+      font-size: 2rem;
+      display: block;
+      color: var(--acc);
+    }
+
+    .stat span {
+      color: var(--mut);
+      font-size: .88rem;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    h2.sub {
+      font-size: 1.5rem;
+      margin: 0 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    h2.sub a {
+      font: 500 .9rem 'IBM Plex Sans';
+      color: var(--acc2);
+    }
+
+    /* ==================== CARDS ==================== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 22px;
+      transition: .25s;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .card:hover {
+      border-color: var(--acc);
+      transform: translateY(-3px);
+    }
+
+    .card .ic {
+      color: var(--acc);
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--mut);
+      font-size: .9rem;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font: .72rem 'IBM Plex Mono';
+      padding: 3px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      color: var(--acc2);
+    }
+
+    /* ==================== FILTERS / SEARCH ==================== */
+    .tools {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 8px 16px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: none;
+      color: var(--mut);
+      cursor: pointer;
+      font: inherit;
+      font-size: .88rem;
+    }
+
+    .chip.on {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: #1a1205;
+      font-weight: 600;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 180px;
+      max-width: 280px;
+      margin-left: auto;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--tx);
+      font: inherit;
+    }
+
+    .empty {
+      color: var(--mut);
+      padding: 30px 0;
+    }
+
+    /* ==================== ABOUT ==================== */
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+    }
+
+    @media (max-width: 760px) {
+      .two {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bar {
+      margin-bottom: 16px;
+    }
+
+    .bar div:first-child {
+      display: flex;
+      justify-content: space-between;
+      font-size: .9rem;
+      margin-bottom: 6px;
+    }
+
+    .bar .t {
+      height: 6px;
+      background: var(--bg2);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .bar .f {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--acc), var(--acc2));
+      border-radius: 9px;
+      transition: width 1.1s ease;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 24px;
+    }
+
+    .box h3 {
+      margin-bottom: 12px;
+    }
+
+    .box p {
+      color: var(--mut);
+    }
+
+    /* ==================== TIMELINE ==================== */
+    .tl {
+      border-left: 2px solid var(--line);
+      margin-left: 6px;
+      padding-left: 26px;
+    }
+
+    .ti {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .ti::before {
+      content: '';
+      position: absolute;
+      left: -34px;
+      top: 7px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--acc);
+    }
+
+    .ti time {
+      font: .78rem 'IBM Plex Mono';
+      color: var(--acc2);
+    }
+
+    .ti h3 {
+      font-size: 1.05rem;
+      margin: 2px 0;
+    }
+
+    .ti p {
+      color: var(--mut);
+      font-size: .92rem;
+    }
+
+    .ti.hide {
+      display: none;
+    }
+
+    /* ==================== GALLERY ==================== */
+    .gal {
+      columns: 3 260px;
+      column-gap: 16px;
+    }
+
+    .gi {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: var(--r);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      position: relative;
+      cursor: zoom-in;
+      background: var(--card);
+    }
+
+    .gi img {
+      width: 100%;
+      display: block;
+      transition: .4s;
+    }
+
+    .gi:hover img {
+      transform: scale(1.05);
+    }
+
+    .gi span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26px 14px 10px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .8));
+      color: #fff;
+      font-size: .85rem;
+    }
+
+    .ach {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 46px;
+    }
+
+    .ach .card {
+      padding: 0;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .ach img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .ach .in {
+      padding: 18px 22px;
+    }
+
+    .ach-icon {
+      height: 210px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--bg2), var(--card));
+      color: var(--acc);
+      font-size: 4rem;
+    }
+
+    /* ==================== MODAL / LIGHTBOX ==================== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal.on {
+      display: flex;
+      animation: in .2s;
+    }
+
+    .mb {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      max-width: 520px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+    }
+
+    .mb h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .mb p {
+      color: var(--mut);
+      margin-bottom: 10px;
+    }
+
+    .x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: 0;
+      color: var(--tx);
+      font-size: 1.4rem;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+    }
+
+    .lb img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 10px;
+    }
+
+    .lb {
+      flex-direction: column;
+      gap: 12px;
+      color: #fff;
+    }
+
+    .lb .n {
+      position: absolute;
+      top: 50%;
+      background: rgba(0, 0, 0, .5);
+      border: 0;
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* ==================== CONTACT ==================== */
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      font-size: .85rem;
+      color: var(--mut);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--tx);
+      font: inherit;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--acc);
+      outline: none;
+    }
+
+    .ci {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .ci i {
+      color: var(--acc);
+      width: 20px;
+      margin-top: 5px;
+    }
+
+    .soc {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .soc a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      transition: .2s;
+    }
+
+    .soc a:hover {
+      background: var(--acc);
+      color: #1a1205;
+      border-color: var(--acc);
+    }
+
+    /* ==================== REFERENCES ==================== */
+    .refs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .ref h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .ref .rc {
+      margin-top: 12px;
+      display: grid;
+      gap: 6px;
+      font-size: .9rem;
+    }
+
+    .ref .rc i {
+      color: var(--acc);
+      width: 18px;
+    }
+
+    .ref .rc a:hover {
+      color: var(--acc2);
+    }
+
+    /* ==================== FOOTER / TOAST ==================== */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--mut);
+      font-size: .85rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--acc2);
+      color: #07110e;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: .3s;
+      z-index: 200;
+    }
+
+    .toast.on {
+      transform: translateX(-50%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header><div class="wrap">
-  <a href="#/" class="logo">Emon<b>.</b></a>
-  <nav id="nav">
-    <a href="#/" data-p="home">Home</a><a href="#/about" data-p="about">About</a><a href="#/experience" data-p="experience">Experience</a><a href="#/projects" data-p="projects">Projects</a><a href="#/gallery" data-p="gallery">Gallery</a><a href="#/contact" data-p="contact">Contact</a>
-    <button class="ib" id="theme" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
-  </nav>
-  <button class="ib" id="menu" aria-label="Menu"><i class="fas fa-bars"></i></button>
-</div></header>
 
-<main>
-<!-- HOME -->
-<section class="page" id="p-home"><div class="wrap">
-  <div class="hero">
-    <div>
-      <img class="photo" src="https://uploads.onecompiler.io/452pzzdff/1790024661433/WhatsApp%20Image%202026-09-22%20at%2003.03.14.jpeg" alt="Md. Asadus Zaman Emon">
-      <h1>Md. Asadus Zaman Emon</h1>
-      <div class="role"><span id="typed"></span><i></i></div>
-      <p class="lead">EEE undergraduate at UAP with hands-on experience in robotics, embedded systems, IoT and full-stack web development. I also turn complex technical concepts into practical, beginner-friendly lessons.</p>
-      <div class="btns"><a class="btn" href="#/projects">See my projects</a><a class="btn o" href="#/contact">Get in touch</a></div>
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="wrap">
+      <a href="#/" class="logo">Emon<b>.</b></a>
+
+      <nav id="nav">
+        <a href="#/" data-p="home">Home</a>
+        <a href="#/about" data-p="about">About</a>
+        <a href="#/experience" data-p="experience">Experience</a>
+        <a href="#/projects" data-p="projects">Projects</a>
+        <a href="#/gallery" data-p="gallery">Gallery</a>
+        <a href="#/contact" data-p="contact">Contact</a>
+        <button class="ib" id="theme" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+      </nav>
+
+      <button class="ib" id="menu" aria-label="Menu"><i class="fas fa-bars"></i></button>
     </div>
-    <div class="term"><div class="tb"><s></s><s></s><s></s>&nbsp;serial monitor · 115200 baud</div><pre id="term"></pre></div>
-  </div>
-  <div class="stats" id="stats"></div>
-  <h2 class="sub">Featured projects <a href="#/projects">All projects</a></h2>
-  <div class="grid" id="featured"></div>
-</div></section>
+  </header>
 
-<!-- ABOUT -->
-<section class="page" id="p-about"><div class="wrap">
-  <div class="ph"><h1>About me</h1><p>Curious about robotics, embedded systems and IoT. I like turning complex tech into simple, hands-on lessons.</p></div>
-  <div class="two">
-    <div>
-      <div class="box" style="margin-bottom:18px"><h3>Education</h3><p><b style="color:var(--tx)">Bachelor of Electrical and Electronic Engineering (EEE)</b><br>University of Asia Pacific · Jan 2024 – Present<br>3rd year · Focus: Embedded Systems, VLSI Design and Circuit Analysis</p><p style="margin-top:10px"><b style="color:var(--tx)">BSc in Civil Engineering (Attended)</b><br>Borisal Engineering College · Jun 2023 – Nov 2023<br>Completed 1st semester coursework</p></div>
-      <div class="box"><h3>Currently</h3><p>General Secretary of the Programming & AI Club, and looking for an instructor role where I can help students build real engineering projects.</p></div>
-    </div>
-    <div class="box"><h3>Skills</h3><div id="bars"></div></div>
-  </div>
-  <h2 class="sub" style="margin-top:44px">Toolbox</h2>
-  <div class="grid" id="tools"></div>
-</div></section>
+  <main>
 
-<!-- EXPERIENCE -->
-<section class="page" id="p-experience"><div class="wrap">
-  <div class="ph"><h1>Experience</h1><p>Leadership, teaching and mentoring, newest first.</p></div>
-  <div class="tools" id="expf"></div>
-  <div class="tl" id="tl"></div>
-</div></section>
+    <!-- ==================== HOME ==================== -->
+    <section class="page" id="p-home">
+      <div class="wrap">
+        <div class="hero">
+          <div>
+            <img class="photo"
+                 src="images/emon.jpeg"
+                 alt="Md. Asadus Zaman Emon">
+            <h1>Md. Asadus Zaman Emon</h1>
+            <div class="role"><span id="typed"></span><i></i></div>
+            <p class="lead">
+              EEE undergraduate at UAP with hands-on experience in robotics, embedded systems, IoT and full-stack web development. I also turn complex technical concepts into practical, beginner-friendly lessons.
+            </p>
+            <div class="btns">
+              <a class="btn" href="#/projects">See my projects</a>
+              <a class="btn o" href="#/contact">Get in touch</a>
+            </div>
+          </div>
 
-<!-- PROJECTS -->
-<section class="page" id="p-projects"><div class="wrap">
-  <div class="ph"><h1>Projects</h1><p>Filter by area or search. Click a project for details.</p></div>
-  <div class="tools"><div id="pf" class="tools" style="margin:0"></div><input class="search" id="ps" placeholder="Search projects" aria-label="Search projects"></div>
-  <div class="grid" id="pg"></div>
-</div></section>
+          <div class="term">
+            <div class="tb"><s></s><s></s><s></s>&nbsp;serial monitor · 115200 baud</div>
+            <pre id="term"></pre>
+          </div>
+        </div>
 
-<!-- GALLERY -->
-<section class="page" id="p-gallery"><div class="wrap">
-  <div class="ph"><h1>Gallery</h1><p>Achievements and workshops. Click any photo to enlarge.</p></div>
-  <h2 class="sub">Achievements</h2>
-  <div class="ach" id="ach"></div>
-  <h2 class="sub">Workshops</h2>
-  <div class="gal" id="gal"></div>
-</div></section>
+        <div class="stats" id="stats"></div>
 
-<!-- CONTACT -->
-<section class="page" id="p-contact"><div class="wrap">
-  <div class="ph"><h1>Contact</h1><p>Workshop invite, project idea or internship? Send a message.</p></div>
-  <div class="two">
-    <form id="form">
-      <div><label for="fn">Your name</label><input id="fn" required></div>
-      <div><label for="fe">Your email</label><input id="fe" type="email" required></div>
-      <div><label for="fm">Message</label><textarea id="fm" rows="5" required></textarea></div>
-      <button class="btn" type="submit">Send message</button>
-    </form>
-    <div class="box">
-      <div class="ci"><i class="fas fa-phone"></i><span>+8801773553900</span></div>
-      <div class="ci"><i class="fas fa-envelope"></i><a href="mailto:mdxunidemon@gmail.com">mdxunidemon@gmail.com</a></div>
-      <div class="ci"><i class="fas fa-map-marker-alt"></i><span>82/2D Firoja Kuncho, West Rajabazar, Farmgate, Dhaka-1215</span></div>
-      <div class="soc">
-        <a href="https://github.com/XunidEmon" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.facebook.com/xunidemon" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-        <a href="https://www.linkedin.com/in/md-asadus-zaman-emon-048182191/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <h2 class="sub">Featured projects <a href="#/projects">All projects</a></h2>
+        <div class="grid" id="featured"></div>
       </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="page" id="p-about">
+      <div class="wrap">
+        <div class="ph">
+          <h1>About me</h1>
+          <p>Curious about robotics, embedded systems and IoT. I like turning complex tech into simple, hands-on lessons.</p>
+        </div>
+
+        <div class="two">
+          <div>
+            <div class="box" style="margin-bottom:18px">
+              <h3>Summary</h3>
+              <p>
+                EEE undergraduate (3rd year) at the University of Asia Pacific with hands-on experience in Robotics, Embedded Systems, IoT, and Programming. I have taught as an Instructor in LFR, Embedded Programming, and Code to Cloud workshops, and as a Co-Instructor in the C Programming Bootcamp at UAP. I enjoy turning complex concepts into simple, step-by-step lessons for beginners.
+              </p>
+              <p style="margin-top:10px">
+                Passionate about introducing robotics and coding to young learners through hands-on, project-based learning, and inspiring students to think creatively and build real working projects.
+              </p>
+            </div>
+
+            <div class="box" style="margin-bottom:18px">
+              <h3>Education</h3>
+              <p>
+                <b style="color:var(--tx)">Bachelor of Electrical and Electronic Engineering (EEE)</b><br>
+                University of Asia Pacific · Jan 2024 – Present<br>
+                3rd year · Focus: Embedded Systems, VLSI Design and Circuit Analysis
+              </p>
+              <p style="margin-top:10px">
+                <b style="color:var(--tx)">BSc in Civil Engineering (Attended for 4 months)</b><br>
+                Borisal Engineering College (Affiliated with Dhaka University) · Jun 2023 – Nov 2023<br>
+                Completed 1st semester coursework
+              </p>
+            </div>
+
+            <div class="box">
+              <h3>Currently</h3>
+              <p>General Secretary of the Programming & AI Club, and looking for an instructor role where I can help students build real engineering projects.</p>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>Skills</h3>
+            <div id="bars"></div>
+          </div>
+        </div>
+
+        <h2 class="sub" style="margin-top:44px">Toolbox</h2>
+        <div class="grid" id="tools"></div>
+
+        <h2 class="sub" style="margin-top:44px">References</h2>
+        <div class="refs" id="refs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section class="page" id="p-experience">
+      <div class="wrap">
+        <div class="ph">
+          <h1>Experience</h1>
+          <p>Leadership, teaching and mentoring, newest first.</p>
+        </div>
+
+        <div class="tools" id="expf"></div>
+        <div class="tl" id="tl"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section class="page" id="p-projects">
+      <div class="wrap">
+        <div class="ph">
+          <h1>Projects</h1>
+          <p>Filter by area or search. Click a project for details. <a href="https://github.com/XunidEmon" target="_blank" rel="noopener" style="color:var(--acc2)">View detailed documentation and code on GitHub.</a></p>
+        </div>
+
+        <div class="tools">
+          <div id="pf" class="tools" style="margin:0"></div>
+          <input class="search" id="ps" placeholder="Search projects" aria-label="Search projects">
+        </div>
+
+        <div class="grid" id="pg"></div>
+      </div>
+    </section>
+
+    <!-- ==================== GALLERY ==================== -->
+    <section class="page" id="p-gallery">
+      <div class="wrap">
+        <div class="ph">
+          <h1>Gallery</h1>
+          <p>Achievements and workshops. Click any photo to enlarge.</p>
+        </div>
+
+        <h2 class="sub">Achievements</h2>
+        <div class="ach" id="ach"></div>
+
+        <h2 class="sub">Workshops</h2>
+        <div class="gal" id="gal"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="page" id="p-contact">
+      <div class="wrap">
+        <div class="ph">
+          <h1>Contact</h1>
+          <p>Workshop invite, project idea or internship? Send a message.</p>
+        </div>
+
+        <div class="two">
+          <form id="form">
+            <div>
+              <label for="fn">Your name</label>
+              <input id="fn" required>
+            </div>
+            <div>
+              <label for="fe">Your email</label>
+              <input id="fe" type="email" required>
+            </div>
+            <div>
+              <label for="fm">Message</label>
+              <textarea id="fm" rows="5" required></textarea>
+            </div>
+            <button class="btn" type="submit">Send message</button>
+          </form>
+
+          <div class="box">
+            <div class="ci">
+              <i class="fas fa-phone"></i>
+              <span>+8801773553900</span>
+            </div>
+            <div class="ci">
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:mdxunidemon@gmail.com">mdxunidemon@gmail.com</a>
+            </div>
+            <div class="ci">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>82/2D Firoja Kuncho, West Rajabazar, Farmgate, Dhaka-1215</span>
+            </div>
+            <div class="ci">
+              <i class="fas fa-globe"></i>
+              <a href="https://xunidemon.github.io" target="_blank" rel="noopener">xunidemon.github.io</a>
+            </div>
+
+            <div class="soc">
+              <a href="https://github.com/XunidEmon" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://www.facebook.com/xunidemon" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+              <a href="https://www.linkedin.com/in/md-asadus-zaman-emon-048182191/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="wrap">&copy; 2026 Md. Asadus Zaman Emon</div>
+  </footer>
+
+  <!-- ==================== PROJECT MODAL ==================== -->
+  <div class="modal" id="pm">
+    <div class="mb">
+      <button class="x" aria-label="Close">&times;</button>
+      <h3 id="pt"></h3>
+      <p id="pd"></p>
+      <div class="tags" id="ptg"></div>
     </div>
   </div>
-</div></section>
-</main>
 
-<footer><div class="wrap">&copy; 2026 Md. Asadus Zaman Emon</div></footer>
+  <!-- ==================== LIGHTBOX ==================== -->
+  <div class="modal lb" id="lb">
+    <button class="x" aria-label="Close" style="color:#fff">&times;</button>
+    <button class="n" id="pv" style="left:14px" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+    <img id="li" alt="">
+    <div id="lc"></div>
+    <button class="n" id="nx" style="right:14px" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+  </div>
 
-<div class="modal" id="pm"><div class="mb"><button class="x" aria-label="Close">&times;</button><h3 id="pt"></h3><p id="pd"></p><div class="tags" id="ptg"></div></div></div>
-<div class="modal lb" id="lb"><button class="x" aria-label="Close" style="color:#fff">&times;</button><button class="n" id="pv" style="left:14px" aria-label="Previous"><i class="fas fa-chevron-left"></i></button><img id="li" alt=""><div id="lc"></div><button class="n" id="nx" style="right:14px" aria-label="Next"><i class="fas fa-chevron-right"></i></button></div>
-<div class="toast" id="toast"></div>
+  <div class="toast" id="toast"></div>
 
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const U='https://uploads.onecompiler.io/452pzzdff/';
-/* ===== DATA (edit here) ===== */
-const projects=[
- {t:'Line Following Robot',c:'Embedded',i:'fa-robot',d:'Autonomous robot using IR sensors for accurate path detection and obstacle avoidance.',k:['Arduino','IR sensors','PID'],f:1},
- {t:'Smart Energy Meter with Fire & Gas Detection',c:'IoT',i:'fa-bolt',d:'ESP-32 based meter that monitors real-time electricity use and sends instant safety alerts.',k:['ESP-32','IoT','Sensors'],f:1},
- {t:'Low Power Embedded Attendance Device',c:'Embedded',i:'fa-user-check',d:'Energy-efficient biometric attendance system using low-power sleep modes and an optimized microcontroller design.',k:['Low power','Biometric'],f:1},
- {t:'Smartphone Controlled Door Lock',c:'IoT',i:'fa-lock',d:'Wireless door lock that lets users control access remotely from a smartphone app.',k:['Wireless','Mobile app']},
- {t:'AutoCAD Electrical Design Web App',c:'Web',i:'fa-drafting-compass',d:'Automated tool for electrical engineers: building load, fan/light distribution, wire sizing and switchgear selection.',k:['JavaScript','Electrical design']},
- {t:'Programming & AI Club Website',c:'Web',i:'fa-globe',d:'Official club website with Web3 features. I maintain it and train members to contribute.',k:['React.js','Web3']}
-];
-const skills=[['Embedded C / C',90],['Embedded Systems (GPIO, PWM, UART, SPI, I2C)',88],['Arduino, ESP-32, Raspberry Pi',90],['Python / MATLAB',75],['Web (HTML, CSS, JS, React)',78],['Teaching & mentoring',92]];
-const tools=[['fa-code','Programming','Embedded C, C, Python, MATLAB'],['fa-microchip','Embedded','GPIO, Timers, Interrupts, PWM, UART, SPI, I2C'],['fa-tools','Hardware','Arduino, ESP-32, Raspberry Pi, Sensor & Fingerprint Interfacing'],['fa-laptop-code','Web & Cloud','HTML, CSS, JavaScript, React.js, Google Apps Script, Web3'],['fa-palette','Design','Canva: poster, banner, logo, PPT'],['fa-drafting-compass','Tools','Git, GitHub, VS Code, Arduino IDE, MATLAB, Simulink, EasyEDA, AutoCAD Electrical']];
-const exp=[
- {r:'General Secretary',o:'Programming & AI Club of EEE, UAP',w:'Jan 2026 – Present',t:'Lead',d:'Led club operations, planned technical and collaborative events, and mentored junior members.'},
- {r:'Instructor: Code to Cloud Workshop',o:'University of Asia Pacific',w:'2026',t:'Teaching',d:'Hands-on workshop on full-stack web development, IoT integration and cloud deployment.'},
- {r:'Instructor: Embedded Programming 1.0',o:'University of Asia Pacific',w:'2026',t:'Teaching',d:'Hands-on workshop on embedded programming and hardware interfacing.'},
- {r:'Instructor: Line Following Robot Workshop',o:'University of Asia Pacific',w:'2026',t:'Teaching',d:'Hands-on workshop on building and programming line following robots.'},
- {r:'Technical Lead',o:'Programming & AI Club of EEE, UAP',w:'Sept 2025 – Jan 2026',t:'Lead',d:'Ran a 6-session C Programming Bootcamp for 50+ students and organized CoDEX 1.0, an intra-department programming event.'},
- {r:'Co-Instructor: C Programming Bootcamp',o:'University of Asia Pacific',w:'2025',t:'Teaching',d:'Assisted in teaching C programming to beginner students.'},
- {r:'Technical Member',o:'UAP EEE Project Club',w:'Jan 2025 – Sept 2025',t:'Mentoring',d:'Guided teams in building and testing working line following robots.'}
-];
-const ach=[
- {img:'1790026269979/WhatsApp%20Image%202026-08-13%20at%2014.28.26.jpeg',t:'ISIF 2025, Bali, Indonesia',d:'Represented Bangladesh at the International Science and Invention Fair and secured 4th position in the Bangladesh region.'},
- {img:'1790026301723/WhatsApp%20Image%202026-08-13%20at%2014.28.27.jpeg',t:'Certificate of Appreciation',d:'Recognized by University of Asia Pacific for designing and developing the official website of the Programming & AI Club.'},
- {icon:'fa-award',t:'ICEDU 2027, Bangkok',d:'Abstract accepted for oral presentation: "Enhancing Student Punctuality and Classroom Engagement Through a Low-Cost, Privacy-First Attendance Framework."'}
-];
-const gal=[['1790025053354/Image%2026.jpeg','Embedded Programming Workshop 1.0'],['1790025317856/Image%2028.jpeg','ESP32 to cloud server integration'],['1790025460364/Image%2029.jpeg','ESP32 & OLED simulation (Wokwi)'],['1790025715457/Image%2033.jpeg','LFR workshop'],['1790025624567/Image%2031.jpeg','Line follower robot workshop'],['1790025758826/Image%2034.jpeg','LFR workshop']];
+  <script>
+    // ==================== SHORTCUTS ====================
+    const $  = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
 
-/* ===== HELPERS ===== */
-const tag=a=>a.map(x=>`<span class="tag">${x}</span>`).join('');
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
-const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+    // Image folder. For GitHub photos, change this to: const U = 'images/';
+    const U  = 'https://uploads.onecompiler.io/452pzzdff/';
 
-/* ===== THEME ===== */
-function setTheme(t){document.documentElement.dataset.theme=t;$('#theme i').className='fas '+(t==='light'?'fa-sun':'fa-moon');store('theme',t)}
-setTheme(store('theme')||'dark');
-$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
-$('#menu').onclick=()=>$('#nav').classList.toggle('open');
 
-/* ===== HOME ===== */
-const roles=['Full-Stack Web Developer','Embedded Systems & VLSI','Robotics & IoT','Embedded Systems Instructor','Canva Designer'];
-let ri=0,ci=0,del=false;
-(function type(){const w=roles[ri];$('#typed').textContent=w.slice(0,ci);
- if(!del&&ci===w.length){del=true;return setTimeout(type,1400)}
- if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
- ci+=del?-1:1;setTimeout(type,del?40:80)})();
-const lines=['> boot: emon_portfolio v1.0','> init GPIO ......... ok','> init I2C / SPI ..... ok','> wifi connect ....... ok','> load projects: '+projects.length,'> workshops taught: 4','> status: open to instructor roles','> _'];
-let li=0;(function ser(){if(li<lines.length){$('#term').innerHTML+=lines[li].replace('>','<span class="p">&gt;</span>')+'\n';li++;setTimeout(ser,520)}})();
-function count(el,n){let c=0;const s=Math.max(1,Math.ceil(n/30));const id=setInterval(()=>{c=Math.min(n,c+s);el.textContent=c+(el.dataset.p||'');if(c>=n)clearInterval(id)},35)}
-function homeStats(){const d=[['6','Projects built',''],['4','Workshops taught',''],['50','Students in C Bootcamp','+'],['4','ISIF Bangladesh Region','th']];
- $('#stats').innerHTML=d.map(x=>`<div class="stat"><b data-n="${x[0]}" data-p="${x[2]}">0</b><span>${x[1]}</span></div>`).join('');
- $$('#stats b').forEach(b=>{const n=parseFloat(b.dataset.n);if(n%1){b.textContent=b.dataset.n}else count(b,n)})}
-const card=(p,i)=>`<button class="card" data-i="${i}"><div class="ic"><i class="fas ${p.i}"></i></div><h3>${p.t}</h3><p>${p.d.split('.')[0]}.</p><div class="tags">${tag(p.k)}</div></button>`;
-$('#featured').innerHTML=projects.map((p,i)=>p.f?card(p,i):'').join('');
+    /* =====================================================
+       DATA (edit here)
+       ===================================================== */
 
-/* ===== ABOUT ===== */
-$('#bars').innerHTML=skills.map(s=>`<div class="bar"><div><span>${s[0]}</span><span>${s[1]}%</span></div><div class="t"><div class="f" data-w="${s[1]}"></div></div></div>`).join('');
-$('#tools').innerHTML=tools.map(t=>`<div class="card" style="cursor:default"><div class="ic"><i class="fas ${t[0]}"></i></div><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('');
+    // t = title, c = category, i = icon, d = description, k = tags, f = featured (1 = show on home)
+    const projects = [
+      {
+        t: 'Line Following Robot',
+        c: 'Embedded',
+        i: 'fa-robot',
+        d: 'Built and programmed an autonomous robot using IR sensors for accurate path detection and obstacle avoidance.',
+        k: ['Arduino', 'Embedded C', 'Motor Driver', 'IR Sensor'],
+        f: 1
+      },
+      {
+        t: 'Smart Energy Meter with Fire & Gas Detection',
+        c: 'IoT',
+        i: 'fa-bolt',
+        d: 'Developed an IoT-based smart energy meter using ESP-32 to monitor real-time electricity consumption. Integrated MQ-2 and Flame sensors to provide instant safety alerts for gas leakage and fire hazards.',
+        k: ['ESP-32', 'Embedded C', 'IoT Cloud', 'MQ-2', 'Flame Sensor'],
+        f: 1
+      },
+      {
+        t: 'Low Power Embedded Architecture Attendance Device',
+        c: 'Embedded',
+        i: 'fa-user-check',
+        d: 'Developed an energy-efficient biometric attendance system using low-power sleep modes and optimized microcontroller architecture.',
+        k: ['Embedded C', 'Fingerprint Sensor', 'Power Management', 'ESP-32/Wi-Fi', 'Google Apps Script'],
+        f: 1
+      },
+      {
+        t: 'Smartphone Controlled Door Lock',
+        c: 'IoT',
+        i: 'fa-lock',
+        d: 'Engineered a wireless door locking system allowing users to control access remotely via a smartphone application.',
+        k: ['ESP-32', 'Wi-Fi/Bluetooth', 'Embedded C']
+      },
+      {
+        t: 'AutoCAD Electrical Design Web App',
+        c: 'Web',
+        i: 'fa-drafting-compass',
+        d: 'Built an automated tool for electrical engineers to calculate building loads, fan/light distribution, wire sizing, and switchgear selection, streamlining the AutoCAD design process.',
+        k: ['HTML', 'CSS', 'JavaScript', 'Google Apps Script']
+      },
+      {
+        t: 'Programming & AI Club Website',
+        c: 'Web',
+        i: 'fa-globe',
+        d: 'Developed the official club website with integrated Web3 features, and currently managing its maintenance, updates, and training club members on technical operations.',
+        k: ['HTML', 'CSS', 'JavaScript', 'Web3', 'Google Apps Script']
+      }
+    ];
 
-/* ===== EXPERIENCE ===== */
-const et=['All',...new Set(exp.map(e=>e.t))];
-$('#expf').innerHTML=et.map((t,i)=>`<button class="chip${i?'':' on'}" data-t="${t}">${t}</button>`).join('');
-$('#tl').innerHTML=exp.map(e=>`<div class="ti" data-t="${e.t}"><time>${e.w}</time><h3>${e.r}</h3><p><b style="color:var(--tx);font-weight:500">${e.o}</b><br>${e.d}</p></div>`).join('');
-$('#expf').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#expf .chip').forEach(c=>c.classList.toggle('on',c===b));
- $$('#tl .ti').forEach(t=>t.classList.toggle('hide',b.dataset.t!=='All'&&t.dataset.t!==b.dataset.t))};
+    // [skill name, percentage]
+    const skills = [
+      ['Embedded C / C', 90],
+      ['Embedded Systems (GPIO, PWM, UART, SPI, I2C)', 88],
+      ['Arduino, ESP-32, Raspberry Pi', 90],
+      ['Python / MATLAB', 75],
+      ['Web (HTML, CSS, JS, React)', 78],
+      ['Backend & Web3 (Google Apps Script, Web3)', 55],
+      ['Graphic Design: Canva', 95],
+      ['Teaching & mentoring', 92]
+    ];
 
-/* ===== PROJECTS ===== */
-let cat='All',q='';
-const cats=['All',...new Set(projects.map(p=>p.c))];
-$('#pf').innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c}">${c}</button>`).join('');
-function renderP(){const r=projects.map((p,i)=>[p,i]).filter(([p])=>(cat==='All'||p.c===cat)&&(p.t+p.d+p.k.join(' ')).toLowerCase().includes(q));
- $('#pg').innerHTML=r.length?r.map(([p,i])=>card(p,i)).join(''):'<p class="empty">No project matches. Try another keyword or category.</p>'}
-$('#pf').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;$$('#pf .chip').forEach(c=>c.classList.toggle('on',c===b));renderP()};
-$('#ps').oninput=e=>{q=e.target.value.toLowerCase().trim();renderP()};
-renderP();
-document.addEventListener('click',e=>{const c=e.target.closest('.card[data-i]');if(!c)return;const p=projects[c.dataset.i];
- $('#pt').textContent=p.t;$('#pd').textContent=p.d;$('#ptg').innerHTML=tag([p.c,...p.k]);$('#pm').classList.add('on')});
+    // [icon, title, description]
+    const tools = [
+      ['fa-code', 'Programming', 'Embedded C, C, Python, MATLAB'],
+      ['fa-microchip', 'Embedded', 'GPIO, Timers, Interrupts, PWM, UART, SPI, I2C'],
+      ['fa-tools', 'Hardware', 'Arduino, ESP-32, Raspberry Pi, Sensor & Fingerprint Interfacing'],
+      ['fa-laptop-code', 'Web & Cloud', 'HTML, CSS, JavaScript, React.js, Google Apps Script, Web3'],
+      ['fa-palette', 'Design', 'Canva (Banner, Poster, PPT, Logo)'],
+      ['fa-drafting-compass', 'Tools', 'Git, GitHub, VS Code, Arduino IDE, MATLAB, Simulink, EasyEDA (PCB Design), AutoCAD Electrical, Microsoft Word & Excel']
+    ];
 
-/* ===== GALLERY ===== */
-$('#ach').innerHTML=ach.map(a=>`<div class="card">${a.img?`<img src="${U+a.img}" alt="${a.t}" loading="lazy">`:`<div class="ach-icon"><i class="fas ${a.icon}"></i></div>`}<div class="in"><h3>${a.t}</h3><p>${a.d}</p></div></div>`).join('');
-const imgs=[...ach.filter(a=>a.img).map(a=>[a.img,a.t]),...gal];
-$('#gal').innerHTML=gal.map((g,i)=>`<div class="gi" data-l="${i+ach.filter(a=>a.img).length}" tabindex="0"><img src="${U+g[0]}" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></div>`).join('');
-let cur=0;
-function show(i){cur=(i+imgs.length)%imgs.length;$('#li').src=U+imgs[cur][0];$('#li').alt=imgs[cur][1];$('#lc').textContent=imgs[cur][1]+'  ('+(cur+1)+'/'+imgs.length+')'}
-$('#gal').onclick=e=>{const g=e.target.closest('.gi');if(g){show(+g.dataset.l);$('#lb').classList.add('on')}};
-$('#ach').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const i=[...$('#ach').children].indexOf(c);if(ach[i].img){show(i);$('#lb').classList.add('on')}};
-$('#pv').onclick=()=>show(cur-1);$('#nx').onclick=()=>show(cur+1);
-$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.x'))m.classList.remove('on')}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal').forEach(m=>m.classList.remove('on'));
- if($('#lb').classList.contains('on')){if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)}});
+    // r = role, o = organization, w = when, t = type, d = description
+    const exp = [
+      {
+        r: 'General Secretary',
+        o: 'Programming & AI Club of EEE, UAP',
+        w: 'Jan 2026 – Present',
+        t: 'Lead',
+        d: 'Led club operations, planned technical and collaborative events, and mentored junior members.'
+      },
+      {
+        r: 'Instructor: Code to Cloud Workshop',
+        o: 'University of Asia Pacific',
+        w: '2026',
+        t: 'Teaching',
+        d: 'Hands-on workshop on full-stack web development, IoT integration and cloud deployment.'
+      },
+      {
+        r: 'Instructor: Embedded Programming 1.0',
+        o: 'University of Asia Pacific',
+        w: '2026',
+        t: 'Teaching',
+        d: 'Hands-on workshop on embedded programming and hardware interfacing.'
+      },
+      {
+        r: 'Instructor: Line Following Robot Workshop',
+        o: 'University of Asia Pacific',
+        w: '2026',
+        t: 'Teaching',
+        d: 'Hands-on workshop on building and programming line following robots.'
+      },
+      {
+        r: 'Technical Lead',
+        o: 'Programming & AI Club of EEE, UAP',
+        w: 'Sept 2025 – Jan 2026',
+        t: 'Lead',
+        d: 'Ran a 6-session C Programming Bootcamp for 50+ students and organized CoDEX 1.0, an intra-department programming event.'
+      },
+      {
+        r: 'Co-Instructor: C Programming Bootcamp',
+        o: 'University of Asia Pacific',
+        w: '2025',
+        t: 'Teaching',
+        d: 'Assisted in teaching C programming to beginner students.'
+      },
+      {
+        r: 'Technical Member',
+        o: 'UAP EEE Project Club',
+        w: 'Jan 2025 – Sept 2025',
+        t: 'Mentoring',
+        d: 'Guided teams in building and testing working line following robots.'
+      }
+    ];
 
-/* ===== CONTACT ===== */
-$('#form').onsubmit=e=>{e.preventDefault();
- const s=encodeURIComponent('Portfolio message from '+$('#fn').value),b=encodeURIComponent($('#fm').value+'\n\nFrom: '+$('#fn').value+' ('+$('#fe').value+')');
- location.href=`mailto:mdxunidemon@gmail.com?subject=${s}&body=${b}`;toast('Opening your email app...');e.target.reset()};
+    // Achievements: either "img" (photo) or "icon" (Font Awesome icon)
+    const ach = [
+      {
+        img: '1790026269979/WhatsApp%20Image%202026-08-13%20at%2014.28.26.jpeg',
+        t: 'ISIF 2025, Bali, Indonesia',
+        d: 'Represented Bangladesh at the International Science and Invention Fair and secured 4th position in the Bangladesh region.'
+      },
+      {
+        img: '1790026301723/WhatsApp%20Image%202026-08-13%20at%2014.28.27.jpeg',
+        t: 'Certificate of Appreciation',
+        d: 'Recognized by University of Asia Pacific for designing and developing the official website of the Programming & AI Club.'
+      },
+      {
+        icon: 'fa-award',
+        t: 'ICEDU 2027, Bangkok',
+        d: 'Abstract accepted for oral presentation: "Enhancing Student Punctuality and Classroom Engagement Through a Low-Cost, Privacy-First Attendance Framework."'
+      }
+    ];
 
-/* ===== ROUTER ===== */
-function route(){const p=(location.hash.replace('#/','')||'home').split('?')[0];const id=document.getElementById('p-'+p)?p:'home';
- $$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+id));
- $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===id));
- $('#nav').classList.remove('open');window.scrollTo(0,0);
- if(id==='home')homeStats();
- if(id==='about')setTimeout(()=>$$('.f').forEach(f=>f.style.width=f.dataset.w+'%'),80);
- document.title=(id==='home'?'':id[0].toUpperCase()+id.slice(1)+' | ')+'Md. Asadus Zaman Emon'}
-window.addEventListener('hashchange',route);route();
-</script>
+    // n = name, r = role lines, e = email, p = phone
+    const refs = [
+      {
+        n: 'Mr. Md. Khairul Alam',
+        r: ['Assistant Professor & Proctor, Dept. of EEE', 'Convenor, UAP EEE Project Club', 'University of Asia Pacific (UAP)'],
+        e: 'khairul@uap-bd.edu',
+        p: '+880 1719-440345'
+      },
+      {
+        n: 'Mr. Masum Howlader',
+        r: ['Assistant Professor, Dept. of EEE', 'Convenor, Programming and AI Club', 'Convenor, LenScape UAP EEE Photography Club', 'University of Asia Pacific (UAP)'],
+        e: 'masum_eee@uap-bd.edu',
+        p: '+880 1799-416764'
+      }
+    ];
+
+    // [image path, caption]
+    const gal = [
+      ['1790025053354/Image%2026.jpeg', 'Embedded Programming Workshop 1.0'],
+      ['1790025317856/Image%2028.jpeg', 'ESP32 to cloud server integration'],
+      ['1790025460364/Image%2029.jpeg', 'ESP32 & OLED simulation (Wokwi)'],
+      ['1790025715457/Image%2033.jpeg', 'LFR workshop'],
+      ['1790025624567/Image%2031.jpeg', 'Line follower robot workshop'],
+      ['1790025758826/Image%2034.jpeg', 'LFR workshop']
+    ];
+
+
+    /* =====================================================
+       HELPERS
+       ===================================================== */
+
+    // Turn an array of strings into tag <span>s
+    const tag = a => a.map(x => `<span class="tag">${x}</span>`).join('');
+
+    // Show a small message at the bottom of the screen
+    const toast = m => {
+      const t = $('#toast');
+      t.textContent = m;
+      t.classList.add('on');
+      setTimeout(() => t.classList.remove('on'), 2600);
+    };
+
+    // Safe localStorage wrapper: store(key) reads, store(key, value) writes
+    const store = (k, v) => {
+      try {
+        return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v);
+      } catch (e) {
+        return null;
+      }
+    };
+
+
+    /* =====================================================
+       THEME
+       ===================================================== */
+
+    function setTheme(t) {
+      document.documentElement.dataset.theme = t;
+      $('#theme i').className = 'fas ' + (t === 'light' ? 'fa-sun' : 'fa-moon');
+      store('theme', t);
+    }
+
+    setTheme(store('theme') || 'dark');
+
+    $('#theme').onclick = () => {
+      setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+    };
+
+    $('#menu').onclick = () => $('#nav').classList.toggle('open');
+
+
+    /* =====================================================
+       HOME
+       ===================================================== */
+
+    // ----- Typing effect for the role line -----
+    const roles = [
+      'Full-Stack Web Developer',
+      'Embedded Systems & VLSI Enthusiast',
+      'Robotics & IoT',
+      'Robotics & Embedded Systems Instructor',
+      'EEE Undergraduate (3rd Year)',
+      'Canva Designer'
+    ];
+
+    let ri = 0;       // current role index
+    let ci = 0;       // current character index
+    let del = false;  // true while deleting
+
+    (function type() {
+      const w = roles[ri];
+      $('#typed').textContent = w.slice(0, ci);
+
+      // Finished typing: pause, then start deleting
+      if (!del && ci === w.length) {
+        del = true;
+        return setTimeout(type, 1400);
+      }
+
+      // Finished deleting: move to next role
+      if (del && ci === 0) {
+        del = false;
+        ri = (ri + 1) % roles.length;
+      }
+
+      ci += del ? -1 : 1;
+      setTimeout(type, del ? 40 : 80);
+    })();
+
+
+    // ----- Fake serial monitor output -----
+    const lines = [
+      '> boot: emon_portfolio v1.0',
+      '> init GPIO ......... ok',
+      '> init I2C / SPI ..... ok',
+      '> wifi connect ....... ok',
+      '> load projects: ' + projects.length,
+      '> workshops taught: 4',
+      '> status: open to instructor roles',
+      '> _'
+    ];
+
+    let li = 0;
+
+    (function ser() {
+      if (li < lines.length) {
+        $('#term').innerHTML += lines[li].replace('>', '<span class="p">&gt;</span>') + '\n';
+        li++;
+        setTimeout(ser, 520);
+      }
+    })();
+
+
+    // ----- Animated number counter -----
+    function count(el, n) {
+      let c = 0;
+      const s = Math.max(1, Math.ceil(n / 30));
+
+      const id = setInterval(() => {
+        c = Math.min(n, c + s);
+        el.textContent = c + (el.dataset.p || '');
+        if (c >= n) clearInterval(id);
+      }, 35);
+    }
+
+
+    // ----- Stats boxes -----
+    function homeStats() {
+      // [number, label, suffix]
+      const d = [
+        ['6', 'Projects built', ''],
+        ['4', 'Workshops taught', ''],
+        ['50', 'Students in C Bootcamp', '+'],
+        ['4', 'ISIF Bangladesh Region', 'th']
+      ];
+
+      $('#stats').innerHTML = d.map(x => `
+        <div class="stat">
+          <b data-n="${x[0]}" data-p="${x[2]}">0</b>
+          <span>${x[1]}</span>
+        </div>
+      `).join('');
+
+      $$('#stats b').forEach(b => {
+        const n = parseFloat(b.dataset.n);
+
+        if (n % 1) {
+          b.textContent = b.dataset.n;
+        } else {
+          count(b, n);
+        }
+      });
+    }
+
+
+    // ----- Project card (used on home + projects page) -----
+    const card = (p, i) => `
+      <button class="card" data-i="${i}">
+        <div class="ic"><i class="fas ${p.i}"></i></div>
+        <h3>${p.t}</h3>
+        <p>${p.d.split('.')[0]}.</p>
+        <div class="tags">${tag(p.k)}</div>
+      </button>
+    `;
+
+    // Featured projects on home page
+    $('#featured').innerHTML = projects.map((p, i) => p.f ? card(p, i) : '').join('');
+
+
+    /* =====================================================
+       ABOUT
+       ===================================================== */
+
+    // Skill bars (width is animated later by the router)
+    $('#bars').innerHTML = skills.map(s => `
+      <div class="bar">
+        <div><span>${s[0]}</span><span>${s[1]}%</span></div>
+        <div class="t"><div class="f" data-w="${s[1]}"></div></div>
+      </div>
+    `).join('');
+
+    // References
+    $('#refs').innerHTML = refs.map(r => `
+      <div class="box ref">
+        <h3>${r.n}</h3>
+        <p>${r.r.join('<br>')}</p>
+        <div class="rc">
+          <a href="mailto:${r.e}"><i class="fas fa-envelope"></i> ${r.e}</a>
+          <a href="tel:${r.p.replace(/[\s-]/g, '')}"><i class="fas fa-phone"></i> ${r.p}</a>
+        </div>
+      </div>
+    `).join('');
+
+    // Toolbox cards
+    $('#tools').innerHTML = tools.map(t => `
+      <div class="card" style="cursor:default">
+        <div class="ic"><i class="fas ${t[0]}"></i></div>
+        <h3>${t[1]}</h3>
+        <p>${t[2]}</p>
+      </div>
+    `).join('');
+
+
+    /* =====================================================
+       EXPERIENCE
+       ===================================================== */
+
+    // Filter buttons: All + each unique type
+    const et = ['All', ...new Set(exp.map(e => e.t))];
+
+    $('#expf').innerHTML = et.map((t, i) => `
+      <button class="chip${i ? '' : ' on'}" data-t="${t}">${t}</button>
+    `).join('');
+
+    // Timeline items
+    $('#tl').innerHTML = exp.map(e => `
+      <div class="ti" data-t="${e.t}">
+        <time>${e.w}</time>
+        <h3>${e.r}</h3>
+        <p>
+          <b style="color:var(--tx);font-weight:500">${e.o}</b><br>
+          ${e.d}
+        </p>
+      </div>
+    `).join('');
+
+    // Filter click
+    $('#expf').onclick = e => {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+
+      $$('#expf .chip').forEach(c => c.classList.toggle('on', c === b));
+
+      $$('#tl .ti').forEach(t => {
+        t.classList.toggle('hide', b.dataset.t !== 'All' && t.dataset.t !== b.dataset.t);
+      });
+    };
+
+
+    /* =====================================================
+       PROJECTS
+       ===================================================== */
+
+    let cat = 'All';  // selected category
+    let q = '';       // search text
+
+    const cats = ['All', ...new Set(projects.map(p => p.c))];
+
+    $('#pf').innerHTML = cats.map((c, i) => `
+      <button class="chip${i ? '' : ' on'}" data-c="${c}">${c}</button>
+    `).join('');
+
+    // Draw the project list based on category + search
+    function renderP() {
+      const r = projects
+        .map((p, i) => [p, i])
+        .filter(([p]) =>
+          (cat === 'All' || p.c === cat) &&
+          (p.t + p.d + p.k.join(' ')).toLowerCase().includes(q)
+        );
+
+      $('#pg').innerHTML = r.length
+        ? r.map(([p, i]) => card(p, i)).join('')
+        : '<p class="empty">No project matches. Try another keyword or category.</p>';
+    }
+
+    // Category click
+    $('#pf').onclick = e => {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+
+      cat = b.dataset.c;
+      $$('#pf .chip').forEach(c => c.classList.toggle('on', c === b));
+      renderP();
+    };
+
+    // Search typing
+    $('#ps').oninput = e => {
+      q = e.target.value.toLowerCase().trim();
+      renderP();
+    };
+
+    renderP();
+
+    // Open project details modal
+    document.addEventListener('click', e => {
+      const c = e.target.closest('.card[data-i]');
+      if (!c) return;
+
+      const p = projects[c.dataset.i];
+      $('#pt').textContent = p.t;
+      $('#pd').textContent = p.d;
+      $('#ptg').innerHTML = tag([p.c, ...p.k]);
+      $('#pm').classList.add('on');
+    });
+
+
+    /* =====================================================
+       GALLERY
+       ===================================================== */
+
+    // Achievement cards (photo or icon)
+    $('#ach').innerHTML = ach.map(a => `
+      <div class="card">
+        ${a.img
+          ? `<img src="${U + a.img}" alt="${a.t}" loading="lazy">`
+          : `<div class="ach-icon"><i class="fas ${a.icon}"></i></div>`}
+        <div class="in">
+          <h3>${a.t}</h3>
+          <p>${a.d}</p>
+        </div>
+      </div>
+    `).join('');
+
+    // All images for the lightbox (achievement photos first, then workshops)
+    const imgs = [
+      ...ach.filter(a => a.img).map(a => [a.img, a.t]),
+      ...gal
+    ];
+
+    // Workshop photos
+    $('#gal').innerHTML = gal.map((g, i) => `
+      <div class="gi" data-l="${i + ach.filter(a => a.img).length}" tabindex="0">
+        <img src="${U + g[0]}" alt="${g[1]}" loading="lazy">
+        <span>${g[1]}</span>
+      </div>
+    `).join('');
+
+    // ----- Lightbox -----
+    let cur = 0;  // current image index
+
+    function show(i) {
+      cur = (i + imgs.length) % imgs.length;
+      $('#li').src = U + imgs[cur][0];
+      $('#li').alt = imgs[cur][1];
+      $('#lc').textContent = imgs[cur][1] + '  (' + (cur + 1) + '/' + imgs.length + ')';
+    }
+
+    // Click a workshop photo
+    $('#gal').onclick = e => {
+      const g = e.target.closest('.gi');
+      if (g) {
+        show(+g.dataset.l);
+        $('#lb').classList.add('on');
+      }
+    };
+
+    // Click an achievement card (only if it has a photo)
+    $('#ach').onclick = e => {
+      const c = e.target.closest('.card');
+      if (!c) return;
+
+      const i = [...$('#ach').children].indexOf(c);
+      if (ach[i].img) {
+        show(i);
+        $('#lb').classList.add('on');
+      }
+    };
+
+    // Previous / next
+    $('#pv').onclick = () => show(cur - 1);
+    $('#nx').onclick = () => show(cur + 1);
+
+    // Close any modal by clicking the backdrop or the X button
+    $$('.modal').forEach(m => {
+      m.addEventListener('click', e => {
+        if (e.target === m || e.target.closest('.x')) {
+          m.classList.remove('on');
+        }
+      });
+    });
+
+    // Keyboard: Esc closes, arrows change image
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        $$('.modal').forEach(m => m.classList.remove('on'));
+      }
+
+      if ($('#lb').classList.contains('on')) {
+        if (e.key === 'ArrowRight') show(cur + 1);
+        if (e.key === 'ArrowLeft')  show(cur - 1);
+      }
+    });
+
+
+    /* =====================================================
+       CONTACT
+       ===================================================== */
+
+    // Opens the visitor's email app with the message filled in
+    $('#form').onsubmit = e => {
+      e.preventDefault();
+
+      const s = encodeURIComponent('Portfolio message from ' + $('#fn').value);
+      const b = encodeURIComponent(
+        $('#fm').value + '\n\nFrom: ' + $('#fn').value + ' (' + $('#fe').value + ')'
+      );
+
+      location.href = `mailto:mdxunidemon@gmail.com?subject=${s}&body=${b}`;
+      toast('Opening your email app...');
+      e.target.reset();
+    };
+
+
+    /* =====================================================
+       ROUTER (hash based: #/about, #/projects ...)
+       ===================================================== */
+
+    function route() {
+      const p  = (location.hash.replace('#/', '') || 'home').split('?')[0];
+      const id = document.getElementById('p-' + p) ? p : 'home';
+
+      // Show the right page and highlight the nav link
+      $$('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + id));
+      $$('nav a').forEach(a => a.classList.toggle('on', a.dataset.p === id));
+
+      $('#nav').classList.remove('open');
+      window.scrollTo(0, 0);
+
+      // Page specific actions
+      if (id === 'home') {
+        homeStats();
+      }
+
+      if (id === 'about') {
+        setTimeout(() => {
+          $$('.f').forEach(f => f.style.width = f.dataset.w + '%');
+        }, 80);
+      }
+
+      // Update the browser tab title
+      document.title =
+        (id === 'home' ? '' : id[0].toUpperCase() + id.slice(1) + ' | ') +
+        'Md. Asadus Zaman Emon';
+    }
+
+    window.addEventListener('hashchange', route);
+    route();
+  </script>
+
 </body>
+
 </html>
