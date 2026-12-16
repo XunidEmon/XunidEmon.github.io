@@ -887,9 +887,8 @@
       <div class="wrap">
         <div class="hero">
           <div>
-            <img class="photo"
-                 src="images/emon.jpeg"
-                 alt="Md. Asadus Zaman Emon">
+            <!-- Profile photo: file is in the GitHub "images" folder -->
+            <img class="photo" src="images/emon.jpeg" alt="Md. Asadus Zaman Emon">
             <h1>Md. Asadus Zaman Emon</h1>
             <div class="role"><span id="typed"></span><i></i></div>
             <p class="lead">
@@ -1100,8 +1099,13 @@
     const $  = s => document.querySelector(s);
     const $$ = s => [...document.querySelectorAll(s)];
 
-    // Image folder. For GitHub photos, change this to: const U = 'images/';
-    const U  = 'https://uploads.onecompiler.io/452pzzdff/';
+    // Old photo host (onecompiler). Used for photos not yet moved to GitHub.
+    const U = 'https://uploads.onecompiler.io/452pzzdff/';
+
+    // Photo path helper:
+    //   'images/isif.jpeg'  -> loads from the GitHub "images" folder
+    //   '1790.../photo.jpeg' -> loads from onecompiler (old host)
+    const imgSrc = f => f.startsWith('images/') ? f : U + f;
 
 
     /* =====================================================
@@ -1232,7 +1236,8 @@
       }
     ];
 
-    // Achievements: either "img" (photo) or "icon" (Font Awesome icon)
+    // Achievements: "img" (photo) or "icon" (Font Awesome icon, if no photo)
+    // img starting with 'images/' = GitHub folder, otherwise = old onecompiler host
     const ach = [
       {
         img: 'images/isif.jpeg',
@@ -1245,7 +1250,7 @@
         d: 'Recognized by University of Asia Pacific for designing and developing the official website of the Programming & AI Club.'
       },
       {
-        icon: 'fa-award',
+        img: 'images/icedu27.jpeg',
         t: 'ICEDU 2027, Bangkok',
         d: 'Abstract accepted for oral presentation: "Enhancing Student Punctuality and Classroom Engagement Through a Low-Cost, Privacy-First Attendance Framework."'
       }
@@ -1268,6 +1273,7 @@
     ];
 
     // [image path, caption]
+    // Use 'images/file.jpeg' for photos uploaded to GitHub
     const gal = [
       ['1790025053354/Image%2026.jpeg', 'Embedded Programming Workshop 1.0'],
       ['1790025317856/Image%2028.jpeg', 'ESP32 to cloud server integration'],
@@ -1576,7 +1582,7 @@
     $('#ach').innerHTML = ach.map(a => `
       <div class="card">
         ${a.img
-          ? `<img src="${U + a.img}" alt="${a.t}" loading="lazy">`
+          ? `<img src="${imgSrc(a.img)}" alt="${a.t}" loading="lazy">`
           : `<div class="ach-icon"><i class="fas ${a.icon}"></i></div>`}
         <div class="in">
           <h3>${a.t}</h3>
@@ -1594,7 +1600,7 @@
     // Workshop photos
     $('#gal').innerHTML = gal.map((g, i) => `
       <div class="gi" data-l="${i + ach.filter(a => a.img).length}" tabindex="0">
-        <img src="${U + g[0]}" alt="${g[1]}" loading="lazy">
+        <img src="${imgSrc(g[0])}" alt="${g[1]}" loading="lazy">
         <span>${g[1]}</span>
       </div>
     `).join('');
@@ -1604,7 +1610,7 @@
 
     function show(i) {
       cur = (i + imgs.length) % imgs.length;
-      $('#li').src = U + imgs[cur][0];
+      $('#li').src = imgSrc(imgs[cur][0]);
       $('#li').alt = imgs[cur][1];
       $('#lc').textContent = imgs[cur][1] + '  (' + (cur + 1) + '/' + imgs.length + ')';
     }
